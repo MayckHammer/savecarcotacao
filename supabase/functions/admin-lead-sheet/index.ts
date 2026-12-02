@@ -106,7 +106,7 @@ Deno.serve(async (req) => {
     if (action === "list") {
       await importExisting(sb);
       const [{ data, error }, { data: atts }] = await Promise.all([
-        sb.from("lead_sheet").select("*").order("data_lead", { ascending: false }).order("created_at", { ascending: false }).limit(3000),
+        sb.from("lead_sheet").select("*").is("deleted_at", null).order("data_lead", { ascending: false }).order("created_at", { ascending: false }).limit(3000),
         sb.from("attendants").select("slug, name").order("name"),
       ]);
       if (error) return json({ error: error.message }, 500);
@@ -116,14 +116,14 @@ Deno.serve(async (req) => {
       if (!row) return json({ error: "row required" }, 400);
       const { id: rid, ...fields } = row;
       const q = rid
-        ? sb.from("lead_sheet").update(fields).eq("id", rid).select().single()
+        ? sb.from("lead_sheet").update(fields).eq("id", rid).is("deleted_at", null).select().single()
         : sb.from("lead_sheet").insert(fields).select().single();
       const { data, error } = await q;
       if (error) return json({ error: error.message }, 500);
       return json({ row: data });
     }
     if (!id) return json({ error: "id required" }, 400);
-    const { error } = await sb.from("lead_sheet").delete().eq("id", id);
+    const { error } = await sb.from("lead_sheet").update({ deleted_at: new Date().toISOString() }).eq("id", id);
     if (error) return json({ error: error.message }, 500);
     return json({ ok: true });
   } catch (e) {

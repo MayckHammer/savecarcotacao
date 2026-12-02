@@ -52,6 +52,7 @@ export type Database = {
           consultora: string
           created_at: string
           data_lead: string
+          deleted_at: string | null
           id: string
           modelo_ano: string
           nome: string
@@ -69,6 +70,7 @@ export type Database = {
           consultora?: string
           created_at?: string
           data_lead?: string
+          deleted_at?: string | null
           id?: string
           modelo_ano?: string
           nome?: string
@@ -85,6 +87,7 @@ export type Database = {
           consultora?: string
           created_at?: string
           data_lead?: string
+          deleted_at?: string | null
           id?: string
           modelo_ano?: string
           nome?: string
