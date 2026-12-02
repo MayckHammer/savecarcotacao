@@ -24,6 +24,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -61,6 +62,7 @@ export type Database = {
           tipo_veiculo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           campanha?: string
           canal?: string
@@ -107,8 +109,9 @@ export type Database = {
           phone: string
           session_id: string
           updated_at: string
-          vehicle_info: Json
+          vehicle_info: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           attendant_slug?: string | null
           converted?: boolean
@@ -120,7 +123,7 @@ export type Database = {
           phone: string
           session_id: string
           updated_at?: string
-          vehicle_info?: Json
+          vehicle_info?: NonNullable<Json>
         }
         Update: {
           attendant_slug?: string | null
@@ -133,13 +136,13 @@ export type Database = {
           phone?: string
           session_id?: string
           updated_at?: string
-          vehicle_info?: Json
+          vehicle_info?: NonNullable<Json>
         }
         Relationships: []
       }
       quotes: {
         Row: {
-          address_data: Json
+          address_data: NonNullable<Json>
           attendant_slug: string | null
           created_at: string
           crm_error: string | null
@@ -150,15 +153,16 @@ export type Database = {
           inspection_link: string | null
           inspection_status: string
           last_crm_sync_at: string | null
-          personal_data: Json
-          plan_data: Json
+          personal_data: NonNullable<Json>
+          plan_data: NonNullable<Json>
           session_id: string
           updated_at: string
-          vehicle_data: Json
+          vehicle_data: NonNullable<Json>
           vehicle_type: string | null
         }
+        ComputedFields: never
         Insert: {
-          address_data?: Json
+          address_data?: NonNullable<Json>
           attendant_slug?: string | null
           created_at?: string
           crm_error?: string | null
@@ -169,15 +173,15 @@ export type Database = {
           inspection_link?: string | null
           inspection_status?: string
           last_crm_sync_at?: string | null
-          personal_data?: Json
-          plan_data?: Json
+          personal_data?: NonNullable<Json>
+          plan_data?: NonNullable<Json>
           session_id: string
           updated_at?: string
-          vehicle_data?: Json
+          vehicle_data?: NonNullable<Json>
           vehicle_type?: string | null
         }
         Update: {
-          address_data?: Json
+          address_data?: NonNullable<Json>
           attendant_slug?: string | null
           created_at?: string
           crm_error?: string | null
@@ -188,11 +192,11 @@ export type Database = {
           inspection_link?: string | null
           inspection_status?: string
           last_crm_sync_at?: string | null
-          personal_data?: Json
-          plan_data?: Json
+          personal_data?: NonNullable<Json>
+          plan_data?: NonNullable<Json>
           session_id?: string
           updated_at?: string
-          vehicle_data?: Json
+          vehicle_data?: NonNullable<Json>
           vehicle_type?: string | null
         }
         Relationships: []
@@ -202,7 +206,7 @@ export type Database = {
           action: string
           actor_role: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           function_name: string | null
           id: string
           ip_address: string | null
@@ -211,11 +215,12 @@ export type Database = {
           source: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_role?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           function_name?: string | null
           id?: string
           ip_address?: string | null
@@ -228,7 +233,7 @@ export type Database = {
           action?: string
           actor_role?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           function_name?: string | null
           id?: string
           ip_address?: string | null
